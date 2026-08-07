@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Analizador de Vídeo · Táctica</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b100e'/%3E%3Cpath%20d='M14%2046%20C%2020%2020,%2040%2020,%2048%2014'%20stroke='%2339d17c'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'/%3E%3Cpolygon%20points='48,14%2040,16%2046,22'%20fill='%2339d17c'/%3E%3Ccircle%20cx='14'%20cy='46'%20r='5'%20fill='%2339d17c'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAE7UlEQVR4nO3dzW0bSRSF0aLgnQHDkSiFyUjBTEZKYSIxDHjtWczQoGWy2dVdv6/OCUDuxeerR5qyLmkQn79++dn7GTjux7fvl97PkFJK3R5CwLH1CrzpHyriNbWMu/ofJGJu1Y672hcXMltqhV38iwqZHKXDfin5xcRMrtLNFPnbIWRKKLHWpxdazJRSoqVTQYuZ0s42dWjihUwLR06Q7IUWM60caS0raDHTWm5zu4MWM73ktFf0fWjobVfQ1pne9jb4NGgxM4o9LW4GLWZG86xJNzShPAzaOjOqrTbvBi1mRveoUScHofwRtHVmFvdatdCE8lvQ1pnZfGzWQhOKoAnlV9DODWZ1266FJhRBB/P6/tb7Ebp6Scm5Ec3r+9tyYV8bttCBrRj2p94PQH23Uf/z198dn6Q+C72Y6Kt9cT/H0iLWkVfeQgczcmwtCJpQvCicWORb+ChBT0bE2wQ9ARHv54YenJjzWOhBCfkYQQ9GyOcIehBCLkPQnQm5LEF3IOJ6BN2QkOsTdANCbkfQlY0cc8QPMgm6kpFDTilmzCkJuoqeMV9DffQMUUO+EnRhPWLeE2n0kK8EXUjrkHMCXSXmlARdRKuYc8NcKeQrP1N40uo/wzcaC31C7ZiFnE/QBwh5XILOVDNmIZ8n6Ay1YhZyOX4Eaycxz8FC71AjZiHXIegnSscs5LqcHBvEPB9BPyDmOQn6DjHPyw39QcmYhdyehb4h5vkJ+n9ijkHQScyRLB+0mGNZOmgxx7N00KWIeRzLBl1qncU8liWDFnNcywUt5tiWCvr1/a1IiGIe1zI/9W2Z17DUQp8l5vEtEXSJdRbzHMIHLea1hA+atYQO2jqvJ2zQYl5T2KDPEvOcQgY9+q+DoJ5wQTs11hYu6LPEPLdQQTs1CBO0U4OUAgV9lphjCBG0U4OrEEGfZZ3jmD7os+ss5limDxpuTR20deajqYM+Q8wxTRv0mXUWc1zTBg33TBm0deaRKYOGR6YL2jqzZbqgjxLzGqYK2mc2eGaqoI+yzutYImjWMU3QR88N67yWaYKGPaYI2jqz1xRBH+VdkfUMH7QoyTF00D7vTK6hg4ZcwwZtnTli2KDhiJBBW+d1DRm0dzY46lPvB7jyewQpoXvQ1piSup4cYqa0bkHXiNm5QZegay2zxad50LWjE/XamgbdKjZRr2vI96HhqGZBt15NK70mC00ogiaUJkH3+vbv7FiPhSYUQROKoAlF0IQiaEIRNKE0CbrXxzp9nHQ9FppQBE0ozYJu/e3fubEmC00oTYNutZrWeV3NF7p2bGJeW5eTo1Z0YqbbDV06PjGTUucXhaUiFDNXl89fv/zs/RApHfswvpD5aJigb23FLWK2XFJKacSoIdePb98v/mGFUARNKIImlJeU/rs9ej8InHFt2EITiqAJ5VfQzg5mdduuhSYUQRPKb0E7O5jNx2YtNKH8EbSVZhb3WrXQhHI3aCvN6B41+nChRc2ottp0chDKZtBWmtE8a/LpQouaUexpcdfJIWp629ugG5pQdgdtpeklp72shRY1reU2l31yiJpWjrR2Kk7/nwc1nBnNUy8KrTWlnW3q9LscoqaUEi0VjdEJwhElR7Ho+9DWmlylm6kWoLVmS63xq76owuZW7e/iTU8Eca+p5Sna7eYVd2y9Xk8N8yJO4HMb5Q2BfwGWaLdHSms9XAAAAABJRU5ErkJggg==">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0b100e;
+    --panel:#141c19;
+    --panel-2:#1b2521;
+    --line:#26332d;
+    --accent:#39d17c;
+    --accent-dim:#1f6b45;
+    --accent-soft:rgba(57,209,124,0.12);
+    --text:#eef2ef;
+    --muted:#8fa39a;
+    --danger:#e35b5b;
+    --amber:#e3b25b;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100%;}
+  body{display:flex;flex-direction:column;min-height:100vh;}
+
+  ::selection{background:var(--accent);color:#0b100e;}
+
+  header{
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;
+    background:linear-gradient(180deg, #101613, #0b100e);
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;}
+  .brand .mark{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:0.3px;
+    color:var(--accent);
+  }
+  .brand .mark span{color:var(--text);}
+  .brand small{color:var(--muted);font-size:12px;}
+
+  .file-label{
+    background:var(--accent);color:#07130d;font-weight:600;font-family:'Space Grotesk',sans-serif;
+    padding:9px 16px;border-radius:7px;cursor:pointer;font-size:13.5px;
+    border:1px solid var(--accent);transition:filter .15s ease;white-space:nowrap;
+  }
+  .file-label:hover{filter:brightness(1.08);}
+  input[type=file]{display:none;}
+  .filename{color:var(--muted);font-size:12.5px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  main{
+    flex:1;display:grid;
+    grid-template-columns: 1fr 220px;
+    grid-template-rows: auto auto;
+    gap:14px;
+    padding:16px 20px;
+  }
+  @media (max-width: 860px){
+    main{grid-template-columns:1fr;}
+  }
+
+  .stage-wrap{
+    grid-column:1;grid-row:1;
+    background:#000;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    min-height:220px;
+  }
+  .stage-wrap .empty{
+    color:var(--muted);text-align:center;padding:40px 20px;font-size:14px;line-height:1.6;
+  }
+  .stage-wrap .empty b{color:var(--text);}
+  canvas{
+    display:block;max-width:100%;max-height:70vh;width:100%;height:auto;touch-action:none;cursor:crosshair;
+  }
+  #canvasEl{display:none;}
+
+  .text-input-float{
+    position:absolute;background:var(--panel-2);border:1.5px solid var(--accent);color:var(--text);
+    font-family:'Inter',sans-serif;font-size:14px;padding:4px 8px;border-radius:5px;outline:none;
+    min-width:100px;z-index:20;
+  }
+
+  .toolbar{
+    grid-column:2;grid-row:1 / span 2;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:14px;display:flex;flex-direction:column;gap:16px;
+    height:fit-content;
+  }
+  @media (max-width: 860px){
+    .toolbar{grid-column:1;grid-row:2;flex-direction:column;}
+  }
+
+  .group{display:flex;flex-direction:column;gap:8px;}
+  .group-title{
+    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .tool-btn{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    padding:9px 6px;border-radius:7px;font-size:12.5px;font-family:'Inter',sans-serif;font-weight:500;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .12s ease;
+  }
+  .tool-btn svg{width:18px;height:18px;stroke:var(--muted);fill:none;}
+  .tool-btn:hover{border-color:var(--accent-dim);}
+  .tool-btn.active{background:var(--accent-soft);border-color:var(--accent);}
+  .tool-btn.active svg{stroke:var(--accent);}
+  .tool-btn.active{color:var(--accent);}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .swatch{
+    width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;
+  }
+  .swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--bg);}
+  input[type=color]{
+    width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:none;padding:0;cursor:pointer;
+  }
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  select{
+    background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:6px;
+    padding:6px 8px;font-size:12.5px;font-family:'Inter',sans-serif;width:100%;
+  }
+  label.small{font-size:12px;color:var(--muted);}
+
+  .action-btn{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    padding:9px;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;width:100%;
+    font-family:'Inter',sans-serif;
+  }
+  .action-btn:hover{border-color:var(--accent-dim);}
+  .action-btn.danger:hover{border-color:var(--danger);color:var(--danger);}
+
+  .count-badge{
+    font-size:11.5px;color:var(--muted);text-align:center;
+  }
+
+  footer{
+    grid-column:1;grid-row:2;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:12px 16px;display:flex;flex-direction:column;gap:10px;
+  }
+  .transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .transport .spacer{flex:1;}
+  .circ-btn{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .circ-btn:hover{border-color:var(--accent-dim);}
+  .circ-btn.play{background:var(--accent);border-color:var(--accent);color:#07130d;}
+  .circ-btn svg{width:16px;height:16px;}
+  #seek{flex:1;min-width:120px;}
+  .seek-wrap{position:relative;flex:1;min-width:120px;display:flex;align-items:center;}
+  .seek-wrap input[type=range]{width:100%;}
+  .seek-marks{position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;}
+  .seek-mark{position:absolute;top:0;width:3px;height:7px;border-radius:1px;transform:translateX(-50%);}
+  .time-label{font-family:'Space Grotesk',sans-serif;font-size:12.5px;color:var(--muted);white-space:nowrap;min-width:92px;text-align:center;}
+  select.speed{width:auto;min-width:66px;}
+
+  .export-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  #exportBtn{
+    background:var(--accent);color:#07130d;border:1px solid var(--accent);font-weight:600;
+    font-family:'Space Grotesk',sans-serif;padding:10px 18px;border-radius:7px;cursor:pointer;font-size:13.5px;
+  }
+  #exportBtn:disabled{opacity:0.6;cursor:default;}
+  .progress-wrap{flex:1;min-width:140px;display:none;align-items:center;gap:10px;}
+  .progress-track{flex:1;height:7px;background:var(--panel-2);border-radius:99px;overflow:hidden;border:1px solid var(--line);}
+  .progress-bar{height:100%;width:0%;background:var(--accent);transition:width .1s linear;}
+  #progressLabel{font-size:12px;color:var(--muted);min-width:34px;}
+  #downloadLink{
+    display:none;background:var(--panel-2);border:1px solid var(--accent);color:var(--accent);
+    padding:9px 14px;border-radius:7px;text-decoration:none;font-size:13px;font-weight:600;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .hint{font-size:11.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">Analiza<span>Táctica</span></div>
+    <small>Dibuja sobre el vídeo y exporta el resultado</small>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="filename" id="filenameLabel"></span>
+    <label class="file-label" for="videoInput">Subir vídeo</label>
+    <input type="file" id="videoInput" accept="video/*">
+  </div>
+</header>
+
+<main>
+  <div class="stage-wrap" id="stageWrap">
+    <div class="empty" id="emptyState"><b>Ningún vídeo cargado</b><br>Pulsa "Subir vídeo" para empezar a marcar jugadas, movimientos y espacios.</div>
+    <canvas id="canvasEl"></canvas>
+  </div>
+
+  <div class="toolbar">
+    <div class="group">
+      <div class="group-title">Herramientas</div>
+      <div class="tool-grid" id="toolGrid">
+        <button class="tool-btn active" data-tool="flecha">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/><polyline points="9,4 20,4 20,15"/></svg>
+          Flecha
+        </button>
+        <button class="tool-btn" data-tool="linea">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+          Línea
+        </button>
+        <button class="tool-btn" data-tool="rect">
+          <svg viewBox="0 0 24 24" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg>
+          Rectángulo
+        </button>
+        <button class="tool-btn" data-tool="circulo">
+          <svg viewBox="0 0 24 24" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg>
+          Círculo
+        </button>
+        <button class="tool-btn" data-tool="lapiz">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C 8 10, 12 18, 16 8 S 20 4, 20 4"/></svg>
+          Lápiz
+        </button>
+        <button class="tool-btn" data-tool="foco">
+          <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="4"/><rect x="2" y="2" width="20" height="20" rx="2" opacity="0.4"/></svg>
+          Sombra
+        </button>
+        <button class="tool-btn" data-tool="texto" style="grid-column:1 / span 2;">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="12" y1="6" x2="12" y2="20"/></svg>
+          Texto
+        </button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Color</div>
+      <div class="swatches" id="swatches">
+        <div class="swatch active" style="background:#39d17c" data-color="#39d17c"></div>
+        <div class="swatch" style="background:#e35b5b" data-color="#e35b5b"></div>
+        <div class="swatch" style="background:#e3b25b" data-color="#e3b25b"></div>
+        <div class="swatch" style="background:#4d9de0" data-color="#4d9de0"></div>
+        <div class="swatch" style="background:#ffffff" data-color="#ffffff"></div>
+        <div class="swatch" style="background:#ff8c42" data-color="#ff8c42"></div>
+        <input type="color" id="customColor" value="#39d17c">
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Grosor</div>
+      <input type="range" id="strokeWidth" min="2" max="14" value="5">
+    </div>
+
+    <div class="group">
+      <div class="group-title">Duración en pantalla</div>
+      <select id="durationSelect">
+        <option value="1">1 segundo</option>
+        <option value="2">2 segundos</option>
+        <option value="3" selected>3 segundos</option>
+        <option value="5">5 segundos</option>
+        <option value="8">8 segundos</option>
+        <option value="fijo">Hasta el final</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Anotaciones</div>
+      <div class="count-badge" id="countBadge">0 anotaciones</div>
+      <button class="action-btn" id="undoBtn">Deshacer última</button>
+      <button class="action-btn danger" id="clearBtn">Vaciar todas</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="transport">
+      <button class="circ-btn" id="stepBackBtn" title="Fotograma anterior">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="19,5 8,12 19,19"/><line x1="5" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <button class="circ-btn play" id="playBtn" title="Reproducir / Pausa">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <button class="circ-btn" id="stepFwdBtn" title="Fotograma siguiente">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5,5 16,12 5,19"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <div class="seek-wrap">
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.01">
+        <div class="seek-marks" id="seekMarks"></div>
+      </div>
+      <span class="time-label" id="timeLabel">00:00 / 00:00</span>
+      <select class="speed" id="speedSelect">
+        <option value="0.25">0.25x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+    <div class="export-row">
+      <button id="exportBtn">Exportar vídeo con anotaciones</button>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <span id="progressLabel">0%</span>
+      </div>
+      <a id="downloadLink" download="analisis-tactico.mp4">Descargar vídeo</a>
+      <span class="hint" id="exportHint">Se exporta en .mp4, compatible con iPhone, Android y ordenador. La primera vez tarda un poco más porque descarga el conversor.</span>
+    </div>
+  </footer>
+</main>
+
+<video id="videoEl" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" playsinline muted="false"></video>
+
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+<script>
+(function(){
+  const videoInput = document.getElementById('videoInput');
+  const filenameLabel = document.getElementById('filenameLabel');
+  const stageWrap = document.getElementById('stageWrap');
+  const emptyState = document.getElementById('emptyState');
+  const canvas = document.getElementById('canvasEl');
+  const ctx = canvas.getContext('2d');
+  const video = document.getElementById('videoEl');
+
+  const toolGrid = document.getElementById('toolGrid');
+  const swatches = document.getElementById('swatches');
+  const customColor = document.getElementById('customColor');
+  const strokeWidthInput = document.getElementById('strokeWidth');
+  const durationSelect = document.getElementById('durationSelect');
+  const countBadge = document.getElementById('countBadge');
+  const undoBtn = document.getElementById('undoBtn');
+  const clearBtn = document.getElementById('clearBtn');
+
+  const playBtn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const stepBackBtn = document.getElementById('stepBackBtn');
+  const stepFwdBtn = document.getElementById('stepFwdBtn');
+  const seek = document.getElementById('seek');
+  const seekMarks = document.getElementById('seekMarks');
+  const timeLabel = document.getElementById('timeLabel');
+  const speedSelect = document.getElementById('speedSelect');
+
+  const exportBtn = document.getElementById('exportBtn');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  const progressLabel = document.getElementById('progressLabel');
+  const downloadLink = document.getElementById('downloadLink');
+  const exportHint = document.getElementById('exportHint');
+
+  let tool = 'flecha';
+  let color = '#39d17c';
+  let strokeWidth = 5;
+  let annotations = [];
+  let draft = null;
+  let isDrawing = false;
+  let startPos = null;
+  let videoLoaded = false;
+  let rafId = null;
+  let activeTextInput = null;
+  let pendingResumeTimer = null;
+
+  // ---------- Tool selection ----------
+  toolGrid.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.tool-btn');
+    if(!btn) return;
+    toolGrid.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    tool = btn.dataset.tool;
+  });
+
+  swatches.addEventListener('click', (e)=>{
+    const sw = e.target.closest('.swatch');
+    if(!sw) return;
+    swatches.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+    sw.classList.add('active');
+    color = sw.dataset.color;
+    customColor.value = color;
+  });
+  customColor.addEventListener('input', ()=>{
+    color = customColor.value;
+    swatches.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  });
+  strokeWidthInput.addEventListener('input', ()=> strokeWidth = parseInt(strokeWidthInput.value,10));
+
+  // ---------- Load video ----------
+  videoInput.addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    filenameLabel.textContent = file.name;
+    const url = URL.createObjectURL(file);
+    video.src = url;
+    video.load();
+    annotations = [];
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    updateCount();
+  });
+
+  video.addEventListener('loadedmetadata', ()=>{
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    emptyState.style.display = 'none';
+    canvas.style.display = 'block';
+    videoLoaded = true;
+    seek.max = video.duration;
+    updateTimeLabel();
+    updateSeekMarks();
+    if(!rafId) loop();
+  });
+
+  video.addEventListener('timeupdate', ()=>{
+    if(!seekDragging) seek.value = video.currentTime;
+    updateTimeLabel();
+  });
+  video.addEventListener('play', ()=>{ playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'; });
+  video.addEventListener('pause', ()=>{ playIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>'; });
+
+  function updateTimeLabel(){
+    timeLabel.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration || 0);
+  }
+  function fmt(t){
+    if(isNaN(t)) return '00:00';
+    const m = Math.floor(t/60).toString().padStart(2,'0');
+    const s = Math.floor(t%60).toString().padStart(2,'0');
+    return m+':'+s;
+  }
+
+  // ---------- Render loop ----------
+  function loop(){
+    if(videoLoaded){
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const t = video.currentTime;
+      annotations.forEach(a=>{
+        if(t >= a.startTime && t <= a.startTime + a.duration && !a.hideOnce) drawShape(ctx, a);
+      });
+      if(draft) drawShape(ctx, draft);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function resetHideFlags(){
+    annotations.forEach(a=> a.hideOnce = false);
+  }
+
+  function scheduleAutoResume(annotation, durVal){
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    const holdSeconds = (durVal === 'fijo') ? 2 : parseFloat(durVal);
+    pendingResumeTimer = setTimeout(()=>{
+      pendingResumeTimer = null;
+      if(video.paused && videoLoaded){
+        if(durVal !== 'fijo') annotation.hideOnce = true;
+        video.play();
+      }
+    }, holdSeconds * 1000);
+  }
+
+  function updateSeekMarks(){
+    if(!video.duration) { seekMarks.innerHTML = ''; return; }
+    seekMarks.innerHTML = annotations.map(a=>{
+      const pct = Math.min(100, Math.max(0, (a.startTime / video.duration) * 100));
+      const c = a.type === 'foco' ? '#e3b25b' : (a.color || '#39d17c');
+      return '<div class="seek-mark" style="left:'+pct+'%;background:'+c+';" title="'+fmt(a.startTime)+'"></div>';
+    }).join('');
+  }
+
+  function drawShape(c, s){
+    c.save();
+    c.lineJoin = 'round';
+    c.lineCap = 'round';
+    if(s.type === 'flecha'){
+      c.strokeStyle = s.color; c.fillStyle = s.color; c.lineWidth = s.width;
+      c.beginPath(); c.moveTo(s.x1,s.y1); c.lineTo(s.x2,s.y2); c.stroke();
+      const angle = Math.atan2(s.y2-s.y1, s.x2-s.x1);
+      const headLen = s.width * 4.2;
+      c.beginPath();
+      c.moveTo(s.x2, s.y2);
+      c.lineTo(s.x2 - headLen*Math.cos(angle - Math.PI/7), s.y2 - headLen*Math.sin(angle - Math.PI/7));
+      c.lineTo(s.x2 - headLen*Math.cos(angle + Math.PI/7), s.y2 - headLen*Math.sin(angle + Math.PI/7));
+      c.closePath(); c.fill();
+    } else if(s.type === 'linea'){
+      c.strokeStyle = s.color; c.lineWidth = s.width;
+      c.beginPath(); c.moveTo(s.x1,s.y1); c.lineTo(s.x2,s.y2); c.stroke();
+    } else if(s.type === 'rect'){
+      c.strokeStyle = s.color; c.lineWidth = s.width;
+      c.strokeRect(Math.min(s.x1,s.x2), Math.min(s.y1,s.y2), Math.abs(s.x2-s.x1), Math.abs(s.y2-s.y1));
+    } else if(s.type === 'circulo'){
+      c.strokeStyle = s.color; c.lineWidth = s.width;
+      const cx = (s.x1+s.x2)/2, cy = (s.y1+s.y2)/2;
+      const rx = Math.abs(s.x2-s.x1)/2, ry = Math.abs(s.y2-s.y1)/2;
+      c.beginPath(); c.ellipse(cx,cy,Math.max(rx,1),Math.max(ry,1),0,0,Math.PI*2); c.stroke();
+    } else if(s.type === 'lapiz'){
+      c.strokeStyle = s.color; c.lineWidth = s.width;
+      c.beginPath();
+      s.points.forEach((p,i)=>{ if(i===0) c.moveTo(p.x,p.y); else c.lineTo(p.x,p.y); });
+      c.stroke();
+    } else if(s.type === 'foco'){
+      c.fillStyle = 'rgba(0,0,0,0.62)';
+      c.beginPath();
+      c.rect(0,0,canvas.width,canvas.height);
+      c.moveTo(s.cx + s.rx, s.cy);
+      c.ellipse(s.cx, s.cy, Math.max(s.rx,1), Math.max(s.ry,1), 0, 0, Math.PI*2, true);
+      c.fill('evenodd');
+    } else if(s.type === 'texto'){
+      c.fillStyle = s.color;
+      c.font = '600 ' + (s.size||30) + 'px Inter, sans-serif';
+      c.textBaseline = 'top';
+      c.shadowColor = 'rgba(0,0,0,0.8)';
+      c.shadowBlur = 4;
+      c.fillText(s.text, s.x, s.y);
+    }
+    c.restore();
+  }
+
+  // ---------- Pointer drawing ----------
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return { x:(e.clientX-rect.left)*scaleX, y:(e.clientY-rect.top)*scaleY };
+  }
+
+  canvas.addEventListener('pointerdown', (e)=>{
+    if(!videoLoaded) return;
+    e.preventDefault();
+    if(!video.paused) video.pause();
+    const pos = getPos(e);
+    if(tool === 'texto'){ openTextInput(e, pos); return; }
+    canvas.setPointerCapture(e.pointerId);
+    isDrawing = true;
+    startPos = pos;
+    if(tool === 'lapiz'){
+      draft = { type:'lapiz', points:[pos], color, width:strokeWidth };
+    } else if(tool === 'foco'){
+      draft = { type:'foco', cx:pos.x, cy:pos.y, rx:1, ry:1 };
+    } else {
+      draft = { type:tool, x1:pos.x, y1:pos.y, x2:pos.x, y2:pos.y, color, width:strokeWidth };
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e)=>{
+    if(!isDrawing || !draft) return;
+    const pos = getPos(e);
+    if(draft.type === 'lapiz'){
+      draft.points.push(pos);
+    } else if(draft.type === 'foco'){
+      draft.rx = Math.abs(pos.x - startPos.x);
+      draft.ry = Math.abs(pos.y - startPos.y);
+    } else {
+      draft.x2 = pos.x; draft.y2 = pos.y;
+    }
+  });
+
+  function finishDraw(){
+    if(!isDrawing || !draft) return;
+    isDrawing = false;
+    const durVal = durationSelect.value;
+    const dur = durVal === 'fijo' ? Math.max(0.2, (video.duration||0) - video.currentTime) : parseFloat(durVal);
+    draft.startTime = video.currentTime;
+    draft.duration = dur;
+    draft.hideOnce = false;
+    annotations.push(draft);
+    scheduleAutoResume(draft, durVal);
+    draft = null;
+    updateCount();
+  }
+  canvas.addEventListener('pointerup', finishDraw);
+  canvas.addEventListener('pointercancel', finishDraw);
+
+  function openTextInput(e, pos){
+    if(activeTextInput) activeTextInput.remove();
+    const rect = canvas.getBoundingClientRect();
+    const input = document.createElement('input');
+    input.className = 'text-input-float';
+    input.placeholder = 'Escribe y pulsa Enter';
+    input.style.left = (e.clientX - rect.left) + 'px';
+    input.style.top = (e.clientY - rect.top) + 'px';
+    stageWrap.appendChild(input);
+    activeTextInput = input;
+    input.focus();
+    const commit = ()=>{
+      const val = input.value.trim();
+      if(val){
+        const durVal = durationSelect.value;
+        const dur = durVal === 'fijo' ? Math.max(0.2, (video.duration||0) - video.currentTime) : parseFloat(durVal);
+        const scaleX = canvas.width / rect.width;
+        const textAnn = {
+          type:'texto', text: val, x: pos.x, y: pos.y,
+          color, size: Math.round(30*scaleX*0.55)+16,
+          startTime: video.currentTime, duration: dur, hideOnce:false
+        };
+        annotations.push(textAnn);
+        scheduleAutoResume(textAnn, durVal);
+        updateCount();
+      }
+      input.remove();
+      activeTextInput = null;
+    };
+    input.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter') commit(); if(ev.key === 'Escape'){ input.remove(); activeTextInput=null; } });
+    input.addEventListener('blur', commit);
+  }
+
+  function updateCount(){
+    countBadge.textContent = annotations.length + (annotations.length === 1 ? ' anotación' : ' anotaciones');
+    updateSeekMarks();
+  }
+  undoBtn.addEventListener('click', ()=>{
+    annotations.pop();
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    updateCount();
+  });
+  clearBtn.addEventListener('click', ()=>{
+    if(annotations.length && !confirm('¿Vaciar todas las anotaciones?')) return;
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    annotations = []; updateCount();
+  });
+
+  // ---------- Transport controls ----------
+  let seekDragging = false;
+  playBtn.addEventListener('click', ()=>{
+    if(!videoLoaded) return;
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    if(video.paused) video.play(); else video.pause();
+  });
+  stepBackBtn.addEventListener('click', ()=>{
+    if(!videoLoaded) return;
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    video.pause();
+    resetHideFlags();
+    video.currentTime = Math.max(0, video.currentTime - 1/30);
+  });
+  stepFwdBtn.addEventListener('click', ()=>{
+    if(!videoLoaded) return;
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    video.pause();
+    video.currentTime = Math.min(video.duration, video.currentTime + 1/30);
+  });
+  seek.addEventListener('input', ()=>{
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    seekDragging = true;
+    resetHideFlags();
+    video.currentTime = parseFloat(seek.value);
+    updateTimeLabel();
+  });
+  seek.addEventListener('change', ()=>{ seekDragging = false; });
+  speedSelect.addEventListener('change', ()=>{ video.playbackRate = parseFloat(speedSelect.value); });
+
+  // ---------- Conversión a MP4 (compatibilidad iPhone) ----------
+  let ffmpegInstance = null;
+  async function getFFmpeg(){
+    if(!window.FFmpeg){
+      throw new Error('No se pudo cargar el conversor (revisa tu conexión a internet).');
+    }
+    if(!ffmpegInstance){
+      const { createFFmpeg } = window.FFmpeg;
+      ffmpegInstance = createFFmpeg({
+        log:false,
+        corePath:'https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js'
+      });
+    }
+    if(!ffmpegInstance.isLoaded()) await ffmpegInstance.load();
+    return ffmpegInstance;
+  }
+
+  // ---------- Export ----------
+  exportBtn.addEventListener('click', async ()=>{
+    if(!videoLoaded){ alert('Primero sube un vídeo.'); return; }
+    if(typeof canvas.captureStream !== 'function'){
+      alert('Tu navegador no soporta la exportación de vídeo. Prueba con Chrome en ordenador o Android.');
+      return;
+    }
+    if(pendingResumeTimer){ clearTimeout(pendingResumeTimer); pendingResumeTimer = null; }
+    resetHideFlags();
+    video.pause();
+    video.playbackRate = 1;
+    speedSelect.value = '1';
+
+    const canvasStream = canvas.captureStream(30);
+    let tracks = [...canvasStream.getVideoTracks()];
+    try{
+      const vStream = video.captureStream ? video.captureStream() : (video.mozCaptureStream ? video.mozCaptureStream() : null);
+      if(vStream) tracks = tracks.concat(vStream.getAudioTracks());
+    }catch(err){ /* audio opcional */ }
+
+    const combined = new MediaStream(tracks);
+    let mimeType = 'video/webm;codecs=vp9,opus';
+    if(!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm;codecs=vp8,opus';
+    if(!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm';
+
+    let recorder;
+    try{
+      recorder = new MediaRecorder(combined, { mimeType, videoBitsPerSecond: 6000000 });
+    }catch(err){
+      alert('No se pudo iniciar la grabación en este navegador.');
+      return;
+    }
+    const chunks = [];
+    recorder.ondataavailable = (e)=>{ if(e.data && e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = async ()=>{
+      video.ontimeupdate = ()=>{ if(!seekDragging) seek.value = video.currentTime; updateTimeLabel(); };
+      const webmBlob = new Blob(chunks, { type:'video/webm' });
+
+      try{
+        progressLabel.textContent = 'Cargando conversor…';
+        progressBar.style.width = '0%';
+        const ff = await getFFmpeg();
+
+        exportBtn.textContent = 'Convirtiendo a MP4…';
+        ff.setProgress(({ ratio })=>{
+          const pct = Math.max(0, Math.min(100, Math.round((ratio||0)*100)));
+          progressBar.style.width = pct + '%';
+          progressLabel.textContent = pct + '%';
+        });
+
+        const inputData = new Uint8Array(await webmBlob.arrayBuffer());
+        ff.FS('writeFile', 'input.webm', inputData);
+        await ff.run('-i','input.webm','-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart','output.mp4');
+        const out = ff.FS('readFile','output.mp4');
+        ff.FS('unlink','input.webm');
+        ff.FS('unlink','output.mp4');
+
+        const mp4Blob = new Blob([out.buffer], { type:'video/mp4' });
+        downloadLink.href = URL.createObjectURL(mp4Blob);
+        downloadLink.download = 'analisis-tactico.mp4';
+        downloadLink.textContent = 'Descargar vídeo (MP4)';
+      }catch(err){
+        console.error(err);
+        downloadLink.href = URL.createObjectURL(webmBlob);
+        downloadLink.download = 'analisis-tactico.webm';
+        downloadLink.textContent = 'Descargar vídeo (.webm, sin convertir)';
+        exportHint.textContent = 'No se pudo convertir a MP4 automáticamente, se descarga en .webm. Puede no reproducirse en iPhone.';
+      }
+
+      downloadLink.style.display = 'inline-block';
+      exportBtn.disabled = false;
+      exportBtn.textContent = 'Exportar vídeo con anotaciones';
+      progressWrap.style.display = 'none';
+    };
+
+    exportBtn.disabled = true;
+    exportBtn.textContent = 'Grabando…';
+    progressWrap.style.display = 'flex';
+    progressBar.style.width = '0%';
+    progressLabel.textContent = '0%';
+
+    video.currentTime = 0;
+    video.onseeked = ()=>{
+      video.onseeked = null;
+      recorder.start(250);
+      video.play();
+      video.ontimeupdate = ()=>{
+        const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+        progressBar.style.width = pct + '%';
+        progressLabel.textContent = Math.round(pct) + '%';
+      };
+      video.onended = ()=>{
+        video.onended = null;
+        setTimeout(()=>{ if(recorder.state === 'recording') recorder.stop(); }, 200);
+      };
+    };
+  });
+
+})();
+</script>
+</body>
+</html>
